@@ -1,0 +1,13 @@
+{
+  "name": "MfiSerli Music",
+  "short_name": "MfiSerli",
+  "description": "Музыкальная дистрибуция и цифровая площадка",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "lang": "ru",
+  "icons": [
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
