@@ -409,11 +409,19 @@
       <a href="/releases/" class="btn btn-ghost reveal d1" data-en="All releases">Все релизы</a>
     </div>
 
-    <div class="release-grid">
-      <div class="release reveal"><div class="release-art"><div class="disc"></div></div><div class="release-body"><b>MFI-001</b><span data-en="First release · in production">Первый релиз · в работе</span></div></div>
-      <div class="release reveal d1"><div class="release-art"><div class="disc"></div></div><div class="release-body"><b>MFI-002</b><span data-en="Single · in production">Сингл · в работе</span></div></div>
-      <div class="release reveal d2"><div class="release-art"><div class="disc"></div></div><div class="release-body"><b>MFI-003</b><span data-en="Single · in production">Сингл · в работе</span></div></div>
-      <div class="release reveal d3"><div class="release-art"><div class="disc"></div></div><div class="release-body"><b>MFI-004</b><span data-en="Your release?">Ваш релиз?</span></div></div>
+    <div class="empty-state reveal">
+      <div class="empty-sign" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v5.6M12 15.4V21"/>
+        </svg>
+      </div>
+      <h3 class="h-md" data-en="No releases yet">Релизов пока нет</h3>
+      <p data-en="We opened distribution and the platform before the first release. There are no approved masters — so the catalogue is honestly empty. The first number will appear here when it is real.">
+        Мы открыли дистрибуцию и площадку раньше первого релиза. Утверждённых мастеров нет — поэтому каталог честно пустой. Первый номер появится здесь, когда он будет настоящим.
+      </p>
+      <div class="empty-actions">
+        <a href="/submit/" class="btn btn-gold" data-en="Submit a release">Отправить релиз</a>
+      </div>
     </div>
   </div>
 </section>
