@@ -251,6 +251,8 @@
 
 /* ---------- адаптив ---------- */
 @media (max-width: 760px) {
+  .rd-head { margin-top: calc(var(--nav-h) + 18px); }
+  .rd-live-badge { font-size: 10.5px; padding: 6px 11px; }
   .rd-player { min-height: 470px; }
   .rd-core { padding: 30px 18px 104px; }
   .rd-cover-wrap { width: 156px; height: 156px; }
