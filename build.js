@@ -54,9 +54,11 @@ for (const file of files) {
     .replace(/\{\{BODY_CLASS\}\}/g, meta.bodyClass || '')
     .replace(/\{\{LANG_LOCK\}\}/g, meta.langLock ? ` data-lang-lock="${meta.langLock}"` : '')
     .replace(/\{\{LANG_ATTR\}\}/g, meta.langLock ? ` lang="${meta.langLock}"` : ' lang="ru"')
-    .replace(/\{\{SCHEMA\}\}/g, meta.schema ? `<script type="application/ld+json">${JSON.stringify(meta.schema)}</script>` : '');
+    .replace(/\{\{SCHEMA\}\}/g, meta.schema ? `<script type="application/ld+json">${JSON.stringify(meta.schema)}</script>` : '')
+    .replace(/\{\{PAGE_CSS\}\}/g, (meta.extraCss || []).map((h) => `<link rel="stylesheet" href="${h}">`).join('\n'));
 
-  const html = [pageHead, header, body, footer].join('\n');
+  const pageJs = (meta.extraJs || []).map((h) => `<script src="${h}"></script>`).join('\n');
+  const html = [pageHead, header, body, footer.replace(/\{\{PAGE_JS\}\}/g, pageJs)].join('\n');
   const outPath = path.join(OUT, file);
   fs.writeFileSync(outPath, html);
   built.push(file);

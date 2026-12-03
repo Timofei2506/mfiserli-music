@@ -1,0 +1,269 @@
+/* ==========================================================================
+   MfiSerli Music — радио в эфире
+   Оформление подхватывает токены Music (тёплый графит + золото), поэтому
+   страница выглядит родной рядом с витриной и плеером.
+   Блоки: эфир → кольца и спектр → караоке → станции → подсказки.
+   ========================================================================== */
+
+.rd-page { padding-bottom: clamp(50px, 7vw, 90px); }
+
+/* ---------- шапка страницы ---------- */
+.rd-head { padding-top: 0; margin-top: calc(var(--nav-h) + clamp(22px, 3vw, 40px)); }
+.rd-head h1 { margin-top: 14px; }
+.rd-head .lead { margin-top: 16px; max-width: 58ch; }
+
+.rd-live-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 13px; border-radius: 100px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted);
+}
+.rd-live-badge i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+  box-shadow: 0 0 0 0 rgba(232, 137, 74, .6); animation: rdDot 2s infinite;
+}
+@keyframes rdDot {
+  0% { box-shadow: 0 0 0 0 rgba(232, 137, 74, .55); }
+  70% { box-shadow: 0 0 0 9px rgba(232, 137, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 137, 74, 0); }
+}
+
+/* ---------- сетка эфира ---------- */
+.rd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+  gap: 22px;
+  margin-top: clamp(26px, 3vw, 40px);
+}
+@media (max-width: 960px) { .rd-grid { grid-template-columns: 1fr; } }
+
+/* ---------- карточка эфира ---------- */
+.rd-player {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 120% at 20% 0%, rgba(217, 178, 106, .12), transparent 55%),
+    linear-gradient(180deg, var(--bg-elev), var(--bg));
+  min-height: 520px;
+  display: flex; flex-direction: column;
+}
+#rdCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .85; }
+
+.rd-core {
+  position: relative; z-index: 1; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px 26px 108px; text-align: center;
+}
+
+/* ---------- винил с обложкой ---------- */
+.rd-cover-wrap { position: relative; width: 190px; height: 190px; flex: 0 0 auto; margin: 6px 0 2px; }
+.rd-cover-wrap::before {               /* бороздки пластинки */
+  content: ""; position: absolute; inset: -14px; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 62%, rgba(255, 255, 255, .05) 63%, transparent 64%),
+    radial-gradient(circle, transparent 74%, rgba(255, 255, 255, .045) 75%, transparent 76%),
+    radial-gradient(circle, transparent 86%, rgba(255, 255, 255, .04) 87%, transparent 88%);
+  pointer-events: none;
+}
+.rd-cover {
+  width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 26px 60px -28px rgba(0, 0, 0, .95), 0 0 0 6px rgba(8, 8, 10, .6);
+  background: var(--bg-elev);
+  transition: transform .3s var(--ease), box-shadow .5s ease;
+}
+.rd-player.is-playing .rd-cover { animation: rdSpin 26s linear infinite; }
+@keyframes rdSpin { to { transform: rotate(360deg); } }
+.rd-hole {                            /* отверстие и «пятачок» пластинки */
+  position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px;
+  border-radius: 50%; background: radial-gradient(circle, var(--bg) 34%, rgba(8, 8, 10, .82) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+  pointer-events: none;
+}
+.rd-logo {
+  position: absolute; right: -6px; bottom: 14px;
+  min-width: 44px; height: 30px; padding: 0 8px; border-radius: 100px;
+  display: grid; place-items: center;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: #0a0a0c; background: var(--grad);
+  box-shadow: 0 10px 24px -12px rgba(217, 178, 106, .9);
+}
+
+/* ---------- подписи трека ---------- */
+.rd-station {
+  margin-top: 26px; font-size: 11.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted-2);
+}
+.rd-station b { color: var(--gold); font-weight: 600; }
+.rd-track { margin-top: 10px; max-width: 34ch; }
+.rd-track .t-artist { font-size: 14px; color: var(--muted); }
+.rd-track .t-title {
+  font-size: clamp(23px, 3vw, 33px); font-weight: 600; letter-spacing: -.03em;
+  line-height: 1.14; margin-top: 4px; overflow-wrap: anywhere;
+}
+.rd-live-row {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.rd-live-row i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: rdDot 1.8s infinite; }
+
+/* ---------- управление ---------- */
+.rd-controls {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 18px 22px 22px;
+  background: linear-gradient(0deg, rgba(8, 8, 10, .95), rgba(8, 8, 10, .4) 62%, transparent);
+}
+.rd-btn {
+  appearance: none; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 100px; height: 44px; min-width: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0 14px; font-size: 13px;
+  transition: transform .16s var(--ease), background .25s, border-color .25s;
+}
+.rd-btn:hover { background: var(--surface-2); border-color: var(--line-strong); transform: translateY(-1px); }
+.rd-btn:active { transform: scale(.97); }
+.rd-btn svg { width: 17px; height: 17px; }
+.rd-btn.ghost { background: transparent; }
+
+.rd-play {
+  width: 66px; height: 66px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: #0a0a0c;
+  background: linear-gradient(102deg, #f3dfae 0%, #d9b26a 42%, #e8894a 100%);
+  box-shadow: var(--shadow-cta), inset 0 1px 0 rgba(255, 255, 255, .5);
+  transition: transform .16s var(--ease), box-shadow .3s;
+}
+.rd-play:hover { transform: scale(1.04); }
+.rd-play:active { transform: scale(.97); }
+.rd-play svg { width: 26px; height: 26px; }
+
+.rd-vol { display: inline-flex; align-items: center; gap: 10px; margin-left: 6px; }
+.rd-vol input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 96px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold) var(--v, 70%), rgba(255, 255, 255, .14) var(--v, 70%));
+  outline: none; cursor: pointer;
+}
+.rd-vol input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--gold-soft); border: 0; box-shadow: 0 0 0 4px rgba(217, 178, 106, .18);
+}
+.rd-vol input[type="range"]::-moz-range-thumb {
+  width: 13px; height: 13px; border-radius: 50%; background: var(--gold-soft); border: 0;
+}
+
+/* ---------- боковые карточки ---------- */
+.rd-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.rd-card {
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: var(--bg-elev); overflow: hidden;
+}
+.rd-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--line-soft);
+}
+.rd-card-head b { font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.rd-mini { font-size: 11px; color: var(--muted-2); }
+
+/* караоке */
+.rd-karaoke-body {
+  height: 268px; overflow: hidden; overflow-y: auto;
+  padding: 6px 16px 14px; scrollbar-width: thin;
+}
+.rd-karaoke-body::-webkit-scrollbar { width: 6px; }
+.rd-karaoke-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .1); border-radius: 6px; }
+
+.k-head { display: flex; flex-direction: column; gap: 2px; padding: 6px 2px 10px; border-bottom: 1px solid var(--line-soft); margin-bottom: 10px; }
+.k-head b { font-size: 13px; color: var(--ink); font-weight: 600; }
+.k-head span { font-size: 11.5px; color: var(--muted-2); }
+.k-line {
+  font-size: 15px; line-height: 1.5; color: rgba(244, 240, 232, .28);
+  padding: 3px 0; transition: color .3s ease, transform .3s ease;
+}
+.k-line.is-past { color: rgba(244, 240, 232, .5); }
+.k-line.is-now { color: var(--ink); font-weight: 600; transform: translateX(3px); }
+.k-plain p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.k-note { font-size: 12px; color: var(--muted-2); margin-top: 10px; }
+.k-empty { padding: 22px 4px; text-align: center; }
+.k-empty p { font-size: 13.5px; color: var(--muted); }
+.k-empty .k-note { margin-top: 8px; }
+
+.rd-sync-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border-top: 1px solid var(--line-soft);
+  font-size: 11.5px; color: var(--muted-2);
+}
+.rd-sync-row .rd-btn { height: 30px; min-width: 30px; font-size: 11.5px; padding: 0 9px; }
+
+/* визуализация */
+.rd-viz-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 15px 15px; }
+.rd-viz-row .rd-btn[aria-pressed="true"] {
+  border-color: var(--gold-dim); background: rgba(217, 178, 106, .12); color: var(--gold-soft);
+}
+.rd-viz-row .rd-btn[aria-pressed="false"] { color: var(--muted-2); border-color: var(--line-soft); }
+
+/* ---------- станции ---------- */
+.rd-stations { margin-top: clamp(34px, 4vw, 54px); }
+.rd-stations h2 {
+  font-size: 12.5px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; margin-bottom: 6px;
+}
+.rd-stations .tiny { margin-bottom: 20px; }
+.rd-groups { display: flex; flex-direction: column; gap: 20px; }
+.rd-group-name {
+  font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted-2); margin-bottom: 9px;
+}
+.rd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.rd-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 14px; border-radius: 100px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-2); font-size: 12.5px; cursor: pointer; max-width: 100%;
+  transition: background .22s, border-color .22s, color .22s, transform .16s var(--ease);
+}
+.rd-chip:hover { background: var(--surface-2); border-color: var(--line-strong); transform: translateY(-1px); }
+.rd-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-chip i {                            /* индикатор: эфир / MP3-совместимость */
+  width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--gold); opacity: .55;
+}
+.rd-chip.is-active {
+  border-color: var(--gold-dim); background: rgba(217, 178, 106, .14); color: var(--gold-soft);
+}
+.rd-chip.is-active i { opacity: 1; box-shadow: 0 0 0 4px rgba(217, 178, 106, .16); }
+
+/* ---------- тост ---------- */
+.rd-toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 60;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  max-width: min(92vw, 520px);
+  padding: 12px 18px; border-radius: 100px;
+  border: 1px solid var(--line-strong); background: rgba(12, 12, 16, .96);
+  color: var(--ink); font-size: 13px; line-height: 1.35; text-align: center;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .95);
+  transition: opacity .3s ease, transform .3s var(--ease);
+  backdrop-filter: blur(10px);
+}
+.rd-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.rd-toast.warn { border-color: rgba(232, 137, 74, .45); }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 760px) {
+  .rd-player { min-height: 470px; }
+  .rd-core { padding: 30px 18px 104px; }
+  .rd-cover-wrap { width: 156px; height: 156px; }
+  .rd-track .t-title { font-size: clamp(21px, 6vw, 28px); }
+  .rd-controls { gap: 8px; padding: 14px 12px 18px; }
+  .rd-play { width: 58px; height: 58px; }
+  .rd-vol input[type="range"] { width: 72px; }
+  .rd-karaoke-body { height: 238px; }
+  .rd-chip { height: 34px; padding: 0 12px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-player.is-playing .rd-cover { animation: none; }
+  .rd-live-badge i, .rd-live-row i { animation: none; }
+  .rd-toast { transition: opacity .2s; }
+}

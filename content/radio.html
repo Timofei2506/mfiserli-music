@@ -1,0 +1,112 @@
+<!--META{
+  "title": "Радио в эфире — MfiSerli Music",
+  "desc": "Живое радио внутри MfiSerli Music: 32 станции, Европа Плюс в эфире, караоке по строкам и визуализация в такт музыке. Слушайте прямо в браузере.",
+  "titleEn": "Radio on air — MfiSerli Music",
+  "descEn": "Live radio inside MfiSerli Music: 32 stations, Europa Plus on air, line-by-line karaoke and visuals that move with the music. Listen right in your browser.",
+  "canonical": "https://music.mfiserli.de5.net/radio/",
+  "bodyClass": "page-radio",
+  "extraCss": ["/assets/css/radio.css"],
+  "extraJs": [
+    "/assets/js/vendor/hls.min.js",
+    "/assets/js/radio-stations.js",
+    "/assets/js/radio-viz.js",
+    "/assets/js/radio-karaoke.js",
+    "/assets/js/radio-play.js"
+  ]
+}-->
+
+<div class="rd-page">
+  <section class="wrap rd-head">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="/" data-en="Home">Главная</a><span>/</span><span data-en="Radio">Радио</span>
+    </nav>
+    <div class="rd-live-badge"><i></i><span data-en="Live right now">Прямой эфир</span></div>
+    <h1 class="h-xl" data-en="Radio that lives inside the platform">Радио, которое живёт внутри площадки</h1>
+    <p class="lead" data-en="Thirty-two stations, Europa Plus on air, lyrics that light up line by line and visuals that move with the music. No app, no registration — press play.">
+      Тридцать две станции, Европа Плюс в эфире, слова песни подсвечиваются по строкам, а сцена двигается в такт музыке. Без установки и регистрации — просто нажмите play.
+    </p>
+  </section>
+
+  <section class="wrap">
+    <div class="rd-grid">
+      <!-- эфир -->
+      <div class="rd-player" id="rdPlayer">
+        <canvas id="rdCanvas" aria-hidden="true"></canvas>
+        <div class="rd-core">
+          <div class="rd-cover-wrap">
+            <img class="rd-cover" id="rdCover" alt="Обложка трека" src="/assets/img/favicon.svg" width="190" height="190">
+            <span class="rd-hole" aria-hidden="true"></span>
+            <span class="rd-logo" id="rdLogo">EP</span>
+          </div>
+          <div class="rd-station"><span data-en="On air">Сейчас в эфире</span> · <b id="rdStationName">Европа Плюс</b></div>
+          <div class="rd-track">
+            <div class="t-artist" id="rdArtist">Подключаемся к эфиру…</div>
+            <div class="t-title" id="rdTitle">MfiSerli Music Radio</div>
+          </div>
+          <div class="rd-live-row"><i></i><span id="rdLiveText">прямой эфир</span></div>
+        </div>
+
+        <div class="rd-controls">
+          <button class="rd-btn ghost" id="rdPrev" type="button" title="Предыдущая станция" aria-label="Предыдущая станция">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M19 6v12M7 6v12M7 12l8-5v10l-8-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="rd-play" id="rdPlay" type="button" title="Играть" aria-label="Играть">
+            <svg id="rdPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <button class="rd-btn ghost" id="rdNext" type="button" title="Следующая станция" aria-label="Следующая станция">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 6v12M17 6v12M17 12L9 7v10l8-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="rd-vol">
+            <button class="rd-btn ghost" id="rdMute" type="button" title="Выключить звук" aria-label="Выключить звук" style="min-width:38px;height:38px;padding:0">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h3l5 4V5L7 9H4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5a3.5 3.5 0 010 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <input type="range" id="rdVolume" min="0" max="100" value="70" aria-label="Громкость">
+          </span>
+        </div>
+      </div>
+
+      <!-- караоке и визуализация -->
+      <aside class="rd-side">
+        <section class="rd-card">
+          <div class="rd-card-head">
+            <b data-en="Karaoke">Караоке</b>
+            <span class="rd-mini" id="rdKaraokeState">ждём песню…</span>
+          </div>
+          <div class="rd-karaoke-body" id="rdKaraoke">
+            <div class="k-empty"><p data-en="Turn the station on — lyrics will follow the song.">Включите станцию — и здесь появится текст.</p></div>
+          </div>
+          <div class="rd-sync-row">
+            <span id="rdSyncLabel" data-en="You can sing along even without lyrics">Подпевать можно и без текста</span>
+            <span style="display:flex;gap:6px">
+              <button class="rd-btn ghost" id="rdSyncMinus" type="button" title="Текст раньше" aria-label="Текст раньше">−0.5с</button>
+              <button class="rd-btn ghost" id="rdSyncPlus" type="button" title="Текст позже" aria-label="Текст позже">+0.5с</button>
+            </span>
+          </div>
+        </section>
+
+        <section class="rd-card">
+          <div class="rd-card-head">
+            <b data-en="Visuals">Визуализация</b>
+            <span class="rd-mini" id="rdVizState">ждём звука</span>
+          </div>
+          <div class="rd-viz-row">
+            <button class="rd-btn ghost" id="rdVizToggle" type="button" aria-pressed="true" data-en="Rings">Кольца</button>
+            <button class="rd-btn ghost" id="rdVizBars" type="button" aria-pressed="true" data-en="Spectrum">Спектр</button>
+            <button class="rd-btn ghost" id="rdVizAurora" type="button" aria-pressed="true" data-en="Glow">Фон</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap rd-stations">
+    <h2 data-en="All stations">Все станции</h2>
+    <p class="tiny" data-en="Twenty-six broadcast channels plus independent stations. Switch with Alt + ←/→.">
+      Двадцать шесть каналов вещания и независимые станции. Переключение — Alt + ←/→.
+    </p>
+    <div class="rd-groups" id="rdGroups"></div>
+  </section>
+</div>
+
+<div class="rd-toast" id="rdToast" role="status" aria-live="polite"></div>
+<audio id="rdAudio" preload="none" crossorigin="anonymous"></audio>
