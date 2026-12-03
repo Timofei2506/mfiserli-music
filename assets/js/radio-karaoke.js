@@ -210,8 +210,13 @@ window.RadioKaraoke = (function () {
       if (i === cur) rows[i].classList.add('is-now');
     }
     const now = rows[Math.max(0, cur)];
-    if (now && now.scrollIntoView) {
-      try { now.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { now.scrollIntoView(); }
+    if (now) {
+      /* Прокручиваем только окно текста: scrollIntoView дёргал бы всю страницу
+         и уводил экран вниз при каждой новой строке. */
+      const box = b;
+      const top = now.offsetTop - box.clientHeight / 2 + now.offsetHeight / 2;
+      try { box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+      catch (e) { box.scrollTop = Math.max(0, top); }
     }
   };
 
