@@ -154,7 +154,11 @@
   }
 
   function stopStream() {
-    if (st.ws) { try { st.ws.close(); } catch (e) {} st.ws = null; }
+    if (st.ws) {
+      try { st.ws.onclose = null; st.ws.onerror = null; } catch (e) {}
+      try { st.ws.close(); } catch (e) {}
+      st.ws = null;
+    }
     if (st.hls) { try { st.hls.destroy(); } catch (e) {} st.hls = null; }
     if (st.audio) { try { st.audio.pause(); } catch (e) {} }
     st.audioTried = false;
@@ -283,6 +287,7 @@
     freshAudio();
     startStream(s);
     if (s.meta !== 'icy') openWs(s.code);
+    startIcyPoll(s);
     syncPlayUi();
   }
 
@@ -318,11 +323,27 @@
       };
       st.ws.onclose = function () {
         setTimeout(function () {
-          if (station().code === code && station().meta !== 'icy') openWs(code);
+          /* переподключаемся, только если это по-прежнему наша станция и сокета нет */
+          if (station().code === code && station().meta !== 'icy' && !st.ws) openWs(code);
         }, 4000);
       };
       st.ws.onerror = function () {};
     } catch (e) {}
+  }
+
+  function startIcyPoll(s) {
+    if (st.icyTimer) { clearInterval(st.icyTimer); st.icyTimer = null; }
+    if (s.meta !== 'icy') return;
+    var code = s.code;
+    var tick = function () {
+      if (station().code !== code) return;
+      fetch(API + '/now/' + encodeURIComponent(code)).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.ok || station().code !== code) return;
+        applyTrack({ artist: d.artist || '', title: d.title || '' });
+      }).catch(function () {});
+    };
+    tick();
+    st.icyTimer = setInterval(tick, 20000);
   }
 
   function pollIcy(code) {
