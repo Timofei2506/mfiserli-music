@@ -253,13 +253,22 @@
 @media (max-width: 760px) {
   .rd-head { margin-top: calc(var(--nav-h) + 18px); }
   .rd-live-badge { font-size: 10.5px; padding: 6px 11px; }
-  .rd-player { min-height: 470px; }
-  .rd-core { padding: 30px 18px 104px; }
-  .rd-cover-wrap { width: 156px; height: 156px; }
-  .rd-track .t-title { font-size: clamp(21px, 6vw, 28px); }
-  .rd-controls { gap: 8px; padding: 14px 12px 18px; }
-  .rd-play { width: 58px; height: 58px; }
-  .rd-vol input[type="range"] { width: 72px; }
+  /* на телефоне сцена компактнее: обложка, подписи и кнопки должны уместиться на одном экране */
+  .rd-player { min-height: 400px; }
+  .rd-core { padding: 18px 16px 92px; }
+  .rd-cover-wrap { width: 118px; height: 118px; }
+  .rd-hole { width: 24px; height: 24px; margin: -12px; }
+  .rd-logo { height: 24px; min-width: 34px; padding: 0 6px; font-size: 9.5px; right: -4px; bottom: 8px; }
+  .rd-station { margin-top: 16px; font-size: 10.5px; letter-spacing: .12em; }
+  .rd-track { margin-top: 6px; }
+  .rd-track .t-artist { font-size: 12.5px; }
+  .rd-track .t-title { font-size: clamp(19px, 5.4vw, 25px); }
+  .rd-live-row { margin-top: 10px; font-size: 10px; }
+  .rd-controls { gap: 8px; padding: 12px 12px 14px; }
+  .rd-play { width: 54px; height: 54px; }
+  .rd-play svg { width: 22px; height: 22px; }
+  .rd-btn { height: 40px; min-width: 40px; }
+  .rd-vol input[type="range"] { width: 64px; }
   .rd-karaoke-body { height: 238px; }
   .rd-chip { height: 34px; padding: 0 12px; font-size: 12px; }
 }
