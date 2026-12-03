@@ -10,11 +10,9 @@ MF.config = {
   brand: 'MfiSerli Music',
 
   /* куда уходят заявки */
-  email: 'hello@mfiserlimusic.com',
+  email: 'music@mfiserli.de5.net',
   telegram: 'mfiserlimusic',
-  vk: 'mfiserlimusic',
-  youtube: 'mfiserlimusic',
-  instagram: 'mfiserlimusic',
+  /* соцсети ещё не заведены — не показываем мёртвые ссылки */
 
   /* домены */
   domain: 'music.mfiserli.de5.net',

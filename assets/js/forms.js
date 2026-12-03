@@ -42,18 +42,36 @@
     field.classList.remove('has-error');
   }
 
-  /* Письмо собираем как mailto: работает без сервера и без ключей.
-     Если появится API — отправляем туда и не открываем почтовый клиент. */
-  function sendToBackend(payload) {
+  var API = 'https://mfiserli.de5.net/api/music/lead';
+
+  function buildMailto(payload) {
     var cfg = (window.MF && window.MF.config) || {};
-    var subject = payload.subject;
     var lines = [];
     Object.keys(payload.fields).forEach(function (key) {
       if (payload.fields[key]) lines.push(payload.labels[key] + ': ' + payload.fields[key]);
     });
     var body = lines.join('\n');
-    var url = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    return url;
+    return 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  /* Заявка уходит на наш сервер (он кладёт её в почтовый ящик владельца).
+     Если сервер недоступен — открываем почтовый клиент, чтобы заявка не потерялась. */
+  function sendToBackend(payload, onDone) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subject: payload.subject, fields: payload.fields, page: location.pathname, lang: lang() }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      clearTimeout(timer);
+      if (d && d.ok) { onDone(true); return; }
+      window.location.href = buildMailto(payload); onDone(false);
+    }).catch(function () {
+      clearTimeout(timer);
+      window.location.href = buildMailto(payload); onDone(false);
+    });
   }
 
   function bind(form) {
@@ -117,11 +135,9 @@
       payload.subject = (form.getAttribute('data-subject') || 'MfiSerli Music') +
         (payload.fields.name ? ' — ' + payload.fields.name : '');
 
-      var url = sendToBackend(payload);
       if (ok) ok.classList.add('is-visible');
       if (status) status.textContent = status.getAttribute('data-ok-' + lang()) || '';
-
-      window.location.href = url;
+      sendToBackend(payload, function () {});
     });
 
     /* снимаем ошибку, как только человек начал править поле */
