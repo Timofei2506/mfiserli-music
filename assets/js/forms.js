@@ -135,9 +135,22 @@
       payload.subject = (form.getAttribute('data-subject') || 'MfiSerli Music') +
         (payload.fields.name ? ' — ' + payload.fields.name : '');
 
-      if (ok) ok.classList.add('is-visible');
-      if (status) status.textContent = status.getAttribute('data-ok-' + lang()) || '';
-      sendToBackend(payload, function () {});
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (ok) ok.classList.remove('is-visible');
+      if (status) status.textContent = lang() === 'en' ? 'Sending…' : 'Отправляем…';
+      if (submitBtn) submitBtn.disabled = true;
+
+      sendToBackend(payload, function (sent) {
+        if (submitBtn) submitBtn.disabled = false;
+        if (sent) {
+          if (ok) ok.classList.add('is-visible');
+          if (status) status.textContent = status.getAttribute('data-ok-' + lang()) || '';
+        } else if (status) {
+          status.textContent = lang() === 'en'
+            ? 'Could not reach the server. Your email client will open with a ready-made message.'
+            : 'Не удалось связаться с сервером. Откроем почтовый клиент с готовым письмом.';
+        }
+      });
     });
 
     /* снимаем ошибку, как только человек начал править поле */
